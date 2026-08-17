@@ -47,6 +47,10 @@ func Validate(s Scheme) error {
 		if s.GapExtend >= 0 {
 			return fmt.Errorf("scoring: gap_extend must be < 0, got %d", s.GapExtend)
 		}
+	} else {
+		if s.Gap >= 0 {
+			return fmt.Errorf("scoring: gap must be < 0, got %d", s.Gap)
+		}
 	}
 	return nil
 }
